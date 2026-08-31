@@ -13,6 +13,7 @@ One modular agent harness, several hats. Combines a memory/voice/face stack, a g
 - **[docs/build-plan.md](docs/build-plan.md)** — the execution plan: sprint sequence, dependency graph, milestones, Definition of Done, risk register.
 - **[docs/sprints/](docs/sprints/)** — one self-contained brief per sprint (goal, tasks, exit criteria, handoff notes), Sprint 0 through Sprint 11.
 - **[docs/backlog.md](docs/backlog.md)** — deferred work, each item with the trigger that activates it.
+- **[docs/operator-profile.md](docs/operator-profile.md)** — the one deployment-specific file (this operator's modes, pre-existing infrastructure, data sources). The plan stays generic; an adopter replaces this file with their own.
 
 ## Working on this repo
 

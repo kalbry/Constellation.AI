@@ -43,7 +43,7 @@ The plugin spine's remaining first-class types get real: **model-provider** beco
 
 ## Out of scope
 
-Multi-model advisor/orchestrator/worker teams (FR-LLM-4 — backlog), seed catalogs (FR-CAP-4 — backlog), three-tier OpenRouter routing from MSP-in-a-Box unless Sprint 0 verified it live (then it's a provider plugin candidate, noted only).
+Multi-model advisor/orchestrator/worker teams (FR-LLM-4 — backlog), seed catalogs (FR-CAP-4 — backlog), and any pre-existing model-routing infrastructure from the operator profile unless Sprint 0 verified it live (then it's a provider plugin candidate, noted only).
 
 ## Handoff notes for the next agent
 

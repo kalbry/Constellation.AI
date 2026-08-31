@@ -17,9 +17,10 @@ Clear every "verify before build" item so no later sprint is built on an assumpt
 - Write up the AGPL question specifically: which planned components derive from AGPL code, what obligations attach while this is a single-operator personal build, and what would change if it were ever offered to another person. This is analysis for the owner's decision, not legal advice — flag it for the owner to confirm.
 - Move the AGPL item and the ADT-license item in `decisions.md` from Open to Settled (or escalate to the owner if ADT's license is restrictive — that blocks Sprint 1).
 
-### T0.2 — Verify MSP-in-a-Box infrastructure (NFR-5)
-- Check each of the three claimed pieces against current reality: RM-DATACENTER's Discord approval bot, the Ollama → OpenRouter → Anthropic three-tier routing, the Headscale mesh. For each: live or not, and shaped as described or not. This requires access the owner has; if an agent can't reach these, record exactly what needs checking and hand the checklist to the owner via STATUS.md — do not guess.
-- Update `decisions.md` with findings. Any capability sprint that would have pointed at unverified infra points at nothing until this closes.
+### T0.2 — Verify pre-existing infrastructure candidates (NFR-5)
+- Check each reuse candidate listed in the [operator profile](../operator-profile.md)'s "Pre-existing infrastructure" table against current reality: live or not, shaped as described or not. If the table is empty for this deployment, mark this task n/a and move on.
+- These checks require access the owner has; if an agent can't reach an item, record exactly what needs checking and hand the checklist to the owner via STATUS.md — do not guess.
+- Update the profile's Verified column and `decisions.md` with findings. Any capability sprint that would have pointed at unverified infra points at nothing until this closes.
 
 ### T0.3 — Coordinator event schema v0 (decisions.md open item 4)
 - Define the event schema the Coordinator will emit and everything else (HUD, voice layer, Kanban board, future spatial relay) will consume. Deliverable: `docs/event-schema.md` + `docs/event-schema.v0.json` (JSON Schema, same style as `mode-manifest.schema.json`).
@@ -38,7 +39,7 @@ Clear every "verify before build" item so no later sprint is built on an assumpt
 ## Exit criteria
 
 1. `docs/licenses.md` exists with every source license verified or explicitly marked "could not verify — owner action needed".
-2. `decisions.md` open items 1 (AGPL), and the ADT-license half of it, are resolved or escalated; item on MSP infra (NFR-5) has verified findings or an owner checklist; the event-schema item is Settled.
+2. `decisions.md` open items 1 (AGPL), and the ADT-license half of it, are resolved or escalated; every operator-profile infrastructure candidate (NFR-5) has verified findings or an owner checklist; the event-schema item is Settled.
 3. `docs/event-schema.md` + `docs/event-schema.v0.json` committed; schema validates its own examples.
 4. CI runs green on the scaffolded repo (lint + empty test suite).
 5. `docs/source-map.md` exists covering every row of PRD §7.
@@ -46,7 +47,7 @@ Clear every "verify before build" item so no later sprint is built on an assumpt
 
 ## Out of scope
 
-Any planner, gate, or capability code. Any contact with Tailscale/NATS. Fixing anything found broken in MSP-in-a-Box (record it; don't repair it).
+Any planner, gate, or capability code. Any contact with Tailscale/NATS. Fixing anything found broken in the operator's pre-existing infrastructure (record it; don't repair it).
 
 ## Handoff notes for the next agent
 

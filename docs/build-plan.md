@@ -15,6 +15,7 @@ If this plan and the PRD ever disagree on a requirement, **the PRD wins**. If th
 - **Sprints** are dependency-ordered work packages, not calendar weeks. Each lives in [`docs/sprints/`](sprints/) as a self-contained brief: goal, requirements covered, prerequisites, tasks, exit criteria, and handoff notes. A sprint is "achievable" in the sense that it has a single coherent goal and a demonstrable end state — not that it fits a fixed number of days.
 - **Milestones** group sprints into states worth pausing at (see §4).
 - **The backlog** ([backlog.md](backlog.md)) holds every P2 / deferred requirement so sprints stay clean. Nothing in the backlog blocks a milestone.
+- **The operator profile** ([operator-profile.md](operator-profile.md)) holds everything specific to *this* deployment's operator — their expected modes, pre-existing infrastructure, line-of-business systems. The plan and sprints reference the profile rather than naming personal infrastructure directly, so another adopter swaps one file, not the plan. A sprint naming something operator-specific inline is a layering bug.
 - **Handoff** between agents/sessions follows [`docs/handoff/README.md`](handoff/README.md). Current state always lives in [`docs/handoff/STATUS.md`](handoff/STATUS.md).
 
 ## 2. Ground rules carried into every sprint
@@ -85,7 +86,7 @@ A sprint is done when, and only when:
 |---|---|---|---|
 | AGPL exposure on the combined service (NFR-1) | Blocks ever sharing the build | S0 license audit before any AGPL code is combined; conclusion recorded in decisions.md | Sprint 0 |
 | ADT license unverified | Could invalidate the entire governance substrate plan | S0 reads ADT's actual LICENSE file; escalate to owner immediately if restrictive | Sprint 0 |
-| MSP-in-a-Box infra not as described (NFR-5) | Capabilities built against phantom infrastructure | S0 verifies all three (Discord bot, model routing, Headscale); nothing may point at unverified infra | Sprint 0 |
+| Pre-existing infrastructure not as remembered (NFR-5) | Capabilities built against phantom infrastructure | S0 verifies every reuse candidate listed in the [operator profile](operator-profile.md); nothing may point at unverified infra. Empty profile table ⇒ risk n/a | Sprint 0 |
 | Source repos' mechanisms harder to extract than expected (NFR-3) | Sprint scope blowout | Each porting sprint starts with a time-boxed extraction spike; if a mechanism won't lift cleanly, reimplement its contract instead and note it in STATUS.md | Each sprint |
 | Hermes gate duplication (FR-GOV-6) | Two gates on one action = ambiguous authority | S9 exit criteria include a test that a Hermes-backed action fires exactly one (ADT) gate | Sprint 9 |
 | Credential pool bleed across modes (FR-MODE-7, NFR-2) | MSP client data / personal data cross-contamination | Explicit `credentialPoolId` required by schema; S7 adds a boundary-verification check run at every mode switch | Sprints 2, 7, 9 |

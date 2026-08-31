@@ -20,6 +20,7 @@ Full pick-up/handoff contract: [`docs/handoff/README.md`](docs/handoff/README.md
 | [`docs/sprints/sprint-NN.md`](docs/sprints/) | The active work package: tasks, exit criteria, handoff notes. Living documents. |
 | [`docs/decisions.md`](docs/decisions.md) | Settled calls (do not re-litigate) and Open items (do not guess — resolve or escalate). |
 | [`docs/backlog.md`](docs/backlog.md) | Deferred work + the trigger that activates each item. |
+| [`docs/operator-profile.md`](docs/operator-profile.md) | Everything deployment-specific (this operator's modes, infrastructure, data sources). The plan/sprints stay generic and reference this; an adopter swaps this one file. Never hardcode operator facts into the plan. |
 | [`docs/mode-manifest.schema.json`](docs/mode-manifest.schema.json) | The mode manifest shape. |
 | [`docs/handoff/`](docs/handoff/) | STATUS.md (live state), protocol, session template. |
 

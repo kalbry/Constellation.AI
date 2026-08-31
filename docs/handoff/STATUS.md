@@ -29,18 +29,25 @@
 
 ### Blockers — owner action needed
 
-- **S0/T0.1 + T0.2 access:** the license audit and MSP-in-a-Box verification need access to the source repos and RM-DATACENTER infrastructure. An agent should attempt the public-repo license reads first and hand the owner only what it genuinely can't reach.
+- **S0/T0.1 + T0.2 access:** the license audit and the operator profile's infrastructure verification need access to the source repos and the owner's infrastructure. An agent should attempt the public-repo license reads first and hand the owner only what it genuinely can't reach.
 
 ### Open questions (mirror of decisions.md Open items)
 
 1. AGPL exposure + ADT license verification (blocks combining AGPL code; blocks any distribution)
-2. MSP-in-a-Box infra still live/shaped as described?
-3. Postgres vs Rainmaker SQL Server (decide at first MSP client-data capability — likely S7)
+2. Operator-profile infrastructure candidates still live/shaped as described? (NFR-5)
+3. Postgres vs the operator's line-of-business SQL Server (decide at first client-data capability — likely S7)
 4. Coordinator event schema — to be settled in S0/T0.3
 
 ## Session log
 
 *(newest first; entries follow [HANDOFF-TEMPLATE.md](HANDOFF-TEMPLATE.md))*
+
+### 2026-08-31 (later) — Claude (planning session) — pre-sprint
+
+**Worked on:** Owner feedback: the plan hardcoded operator-specific infrastructure (MSP-in-a-Box, Rainmaker, the five named modes), conflicting with keeping the plan generic for other adopters.
+**Result:** Added `docs/operator-profile.md` as the single deployment-specific file; genericized build-plan, sprints 0/7/10, backlog, and this file to reference the profile instead of naming operator infrastructure inline.
+**Decisions touched:** none in decisions.md; note that PRD NFR-5/NFR-6 still name the operator's infrastructure directly — if the owner wants the PRD equally generic, that's a PRD edit for them to make or approve.
+**Next action (imperative, for a stranger):** unchanged — begin Sprint 0 (T0.1 license audit, T0.3 event schema). T0.2 now verifies whatever the operator profile lists.
 
 ### 2026-08-31 — Claude (planning session) — pre-sprint
 
