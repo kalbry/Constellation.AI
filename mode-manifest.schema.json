@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kalbry/Constellation.AI/docs/mode-manifest.schema.json",
+  "title": "Constellation Mode Manifest",
+  "description": "A mode is an enriched ai-memory-vault Job note: one master note plus a data-scope wall and an approval policy. See docs/PRD.md section 5.1 (FR-MODE-1 through FR-MODE-7). This schema is the file/object shape that note's structured frontmatter should satisfy — the body of the note remains free-form markdown.",
+  "type": "object",
+  "required": ["identity", "capabilityScope", "dataScope", "approvalPolicy"],
+  "additionalProperties": false,
+  "properties": {
+    "identity": {
+      "type": "object",
+      "description": "What shows up when you ask 'what modes do I have.'",
+      "required": ["id", "displayName", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Stable slug, e.g. 'msp-sysadmin'. Never changes after creation."
+        },
+        "displayName": { "type": "string", "description": "e.g. 'MSP Sysadmin'" },
+        "description": { "type": "string", "description": "One line, shown in mode listings." },
+        "domain": {
+          "type": "string",
+          "enum": ["personal", "work", "creative"],
+          "description": "Which fixed top-level domain bucket this mode lives under (PRD FR-MODE-4)."
+        },
+        "createdVia": {
+          "type": "string",
+          "enum": ["setup-discovery", "standing-command"],
+          "description": "Whether this mode came from the initial discovery interview or a later 'add a mode' command (FR-MODE-5)."
+        }
+      }
+    },
+    "capabilityScope": {
+      "type": "object",
+      "description": "Which registered capability tags this mode grounds the planner against. A capability may belong to more than one mode.",
+      "required": ["tags"],
+      "additionalProperties": false,
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 0,
+          "description": "Capability tags this mode may ground plans against, e.g. ['calendar.read', 'client.rmm.diagnose']."
+        },
+        "mcpServers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional: if this mode is backed by a Hermes profile, the explicit per-MCP-server enablement list (PRD FR-MODE-7). Empty or omitted means no MCP servers are enabled for this mode."
+        }
+      }
+    },
+    "dataScope": {
+      "type": "object",
+      "description": "Which vault partitions and external sources are in context. Enforced as real partition isolation, never a post-hoc filter (PRD FR-MODE-6).",
+      "required": ["vaultPartition", "walledOffFrom"],
+      "additionalProperties": false,
+      "properties": {
+        "vaultPartition": {
+          "type": "string",
+          "description": "The top-level vault folder or tag namespace this mode reads and writes, e.g. 'MSP Clients'."
+        },
+        "externalSources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Named external data sources in scope, e.g. ['rainmaker-sql-readonly', 'client-rmm-api']."
+        },
+        "walledOffFrom": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Other mode ids this mode's data must never be visible to. Should generally list every other mode id unless cross-linking is explicitly intended."
+        },
+        "credentialPoolId": {
+          "type": "string",
+          "description": "Explicit credential/OAuth pool identifier. Must NOT default to the pool a Hermes 'main profile' would otherwise share (PRD FR-MODE-7) — always set explicitly, never inherited."
+        }
+      }
+    },
+    "approvalPolicy": {
+      "type": "object",
+      "description": "Default posture plus named exceptions. The gate mechanism itself is fixed in the Coordinator; this only sets when it fires (PRD FR-GOV-3).",
+      "required": ["default"],
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "type": "string",
+          "enum": ["freely", "confirm", "always-approve"],
+          "description": "'freely' = act and report after. 'confirm' = ask before anything beyond read/analyze. 'always-approve' = ask before everything."
+        },
+        "alwaysApprove": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Capability tags or categories that always require approval regardless of the default, e.g. ['production-change', 'money-movement']. These exceptions can only tighten the default, never loosen it."
+        }
+      }
+    },
+    "personaOverrides": {
+      "type": "object",
+      "description": "Optional. Cosmetic only — never touches gate logic (PRD FR-SKIN-3, FR-GOV-5).",
+      "additionalProperties": false,
+      "properties": {
+        "tone": { "type": "string", "description": "e.g. 'clipped and technical'" },
+        "greeting": { "type": "string" },
+        "suggestedTheme": {
+          "type": "string",
+          "description": "A theme pack id this mode suggests activating, e.g. 'batcomputer'. Purely a suggestion — the operator's active theme choice always wins."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "identity": {
+        "id": "msp-sysadmin",
+        "displayName": "MSP Sysadmin",
+        "description": "Client network monitoring, diagnostics, and break/fix tickets.",
+        "domain": "work",
+        "createdVia": "setup-discovery"
+      },
+      "capabilityScope": {
+        "tags": ["client.rmm.monitor", "client.rmm.diagnose", "ticketing.read", "ticketing.write", "sql.rainmaker.read"],
+        "mcpServers": ["rmm-tool", "ticketing-system", "rainmaker-sql-readonly"]
+      },
+      "dataScope": {
+        "vaultPartition": "MSP Clients",
+        "externalSources": ["client-rmm-api", "rainmaker-sql-readonly"],
+        "walledOffFrom": ["personal-secretary", "financial-planner", "day-job-coordinator", "revenue-research"],
+        "credentialPoolId": "msp-sysadmin-creds"
+      },
+      "approvalPolicy": {
+        "default": "confirm",
+        "alwaysApprove": ["production-change", "client.rmm.restart-service", "client.network.firewall-change"]
+      },
+      "personaOverrides": {
+        "tone": "clipped and technical"
+      }
+    }
+  ]
+}
